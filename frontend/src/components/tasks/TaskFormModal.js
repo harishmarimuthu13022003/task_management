@@ -44,6 +44,33 @@ export default function TaskFormModal({ isOpen, onClose, onSubmit, task = null, 
     },
   });
 
+  // Reset form values when modal opens or active task changes
+  useEffect(() => {
+    if (isOpen) {
+      if (task) {
+        reset({
+          title: task.title || '',
+          description: task.description || '',
+          priority: task.priority || 'Medium',
+          status: task.status || 'To Do',
+          dueDate: task.dueDate ? new Date(task.dueDate).toISOString().split('T')[0] : '',
+          assignedTo: task.assignedTo?._id || task.assignedTo || '',
+          teamId: task.teamId?._id || task.teamId || '',
+        });
+      } else {
+        reset({
+          title: '',
+          description: '',
+          priority: 'Medium',
+          status: 'To Do',
+          dueDate: '',
+          assignedTo: '',
+          teamId: '',
+        });
+      }
+    }
+  }, [isOpen, task, reset]);
+
   // Watch Title & Description for the AI Suggest button state
   const titleValue = watch('title');
   const descriptionValue = watch('description');
