@@ -27,7 +27,7 @@ We selected the following technologies for ZenTask to ensure maximum scalability
 ## 🤖 AI Tools, Libraries, & Resources Used
 
 *   **Groq API / Llama 3.1**: Utilized to provide the "AI Suggest" feature that automatically drafts descriptions and recommends task priorities based on titles.
-*   **Lucide React**: For sleek, lightweight, and modern iconography.
+*   **Lucide React**: For sleek, lightweight, and modern iconography (including custom chevron dropdown components).
 *   **next-themes**: To support a seamless system and manual dark mode theme toggle.
 *   **Helmet & CORS**: Backend middlewares utilized to secure HTTP headers and control resource-sharing permissions.
 
@@ -90,21 +90,7 @@ We selected the following technologies for ZenTask to ensure maximum scalability
 
 ---
 
-## 🔐 Credentials for Testing
-
-Use the credentials below to log in and test different access levels:
-
-| Role | Email | Password | Permissions & Actions |
-|---|---|---|---|
-| **Admin** | `admin@example.com` | `Password123` | Full access: View all teams, manage, create, and assign tasks. |
-| **Project Manager** | `design_pm@example.com` | `Password123` | PM access: Manage specific team members, update and assign tasks. |
-| **Team Member** | `design_staff1@example.com` | `Password123` | Member access: View assigned tasks and update status (e.g. To Do -> In Progress -> Done). |
-
-*(Alternatively, you can sign up as a new user directly using the signup page in the UI).*
-
----
-
 ## 💡 Improvements with More Time
 
 If given more time, the next priority would be to implement **Real-Time Synchronisation (WebSockets)**:
-*   Integrating **Socket.io** so that when an Admin or Project Manager creates, assigns, or deletes a task, those changes are immediately broadcast and updated on the active dashboards of the assigned team members in real-time, eliminating the need for manual browser refreshes or background HTTP polling.
+*   Integrating **Socket.io** so that when any user creates, assigns, or deletes a task, those changes are immediately broadcast and updated on the active dashboards of other team members in real-time, eliminating the need for manual browser refreshes or background HTTP polling.

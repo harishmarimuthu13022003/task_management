@@ -13,23 +13,24 @@ router.use(auth);
 // Get list of teams the user belongs to
 router.get('/', teamController.getTeams);
 
-// Create a new team (Only Admins and Project Managers can create teams)
+// Create a new team
 router.post(
   '/',
-  authorize('Admin', 'ProjectManager'),
   validate(teamValidator.createTeam),
   teamController.createTeam
 );
 
-// Add a member to a team (Only Admins and Project Managers can add members)
+// Add a member to a team
 router.post(
   '/:teamId/members',
-  authorize('Admin', 'ProjectManager'),
   validate(teamValidator.addMember),
   teamController.addMember
 );
 
 // Get members of a specific team
+router.get('/:teamId/members', teamController.getTeamMembers);
+
+// Get tasks of a specific team
 router.get('/:teamId/tasks', teamController.getTeamTasks);
 
 module.exports = router;

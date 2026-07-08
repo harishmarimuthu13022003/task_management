@@ -187,15 +187,13 @@ export default function DashboardPage() {
             </p>
           </div>
 
-          {user.role !== 'TeamMember' && (
-            <button
-              onClick={handleOpenCreateModal}
-              className="flex items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary/95 focus:outline-none"
-            >
-              <Plus className="h-4.5 w-4.5" />
-              Add New Task
-            </button>
-          )}
+          <button
+            onClick={handleOpenCreateModal}
+            className="flex items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary/95 focus:outline-none"
+          >
+            <Plus className="h-4.5 w-4.5" />
+            Add New Task
+          </button>
         </div>
 
         {/* Stats Grid */}

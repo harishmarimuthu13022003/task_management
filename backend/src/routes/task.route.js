@@ -14,7 +14,7 @@ router.use(auth);
 router
   .route('/')
   .get(validate(taskValidator.queryTasks), taskController.getTasks)
-  .post(authorize('Admin', 'ProjectManager'), validate(taskValidator.createTask), taskController.createTask);
+  .post(validate(taskValidator.createTask), taskController.createTask);
 
 // Operations on a single task by ID
 router

@@ -21,8 +21,8 @@ export default function TaskFormModal({ isOpen, onClose, onSubmit, task = null, 
   const isAdmin = user?.role === 'Admin';
   const isPM = user?.role === 'ProjectManager';
   const isAssignee = task && (task.assignedTo?._id === user?._id || task.assignedTo === user?._id || task.userId === user?._id);
-  const cannotEditDetails = isTeamMember;
-  const cannotEditStatus = isTeamMember && task && !isAssignee;
+  const cannotEditDetails = false;
+  const cannotEditStatus = false;
 
   const {
     register,
@@ -152,10 +152,8 @@ export default function TaskFormModal({ isOpen, onClose, onSubmit, task = null, 
             <input
               id="title"
               type="text"
-              // Only disable for Team Members
-              disabled={isTeamMember}
               autoComplete="off"
-              className={`mt-1.5 block w-full rounded-lg border bg-background px-3 py-2 text-foreground shadow-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm ${errors.title ? 'border-destructive focus:border-destructive focus:ring-destructive' : 'border-border'} ${isTeamMember ? 'opacity-70 cursor-not-allowed bg-secondary/30' : ''}`}
+              className={`mt-1.5 block w-full rounded-lg border bg-background px-3 py-2 text-foreground shadow-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm ${errors.title ? 'border-destructive focus:border-destructive focus:ring-destructive' : 'border-border'}`}
               placeholder="e.g. Implement Oauth Login"
               {...register('title')}
             />

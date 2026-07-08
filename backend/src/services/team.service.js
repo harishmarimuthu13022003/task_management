@@ -30,11 +30,6 @@ const addMemberByEmail = async (teamId, email, requesterId, requesterRole) => {
     throw new ApiError(404, 'Team not found');
   }
 
-  // Only team owner or Admin can add members
-  if (team.ownerId.toString() !== requesterId.toString() && requesterRole !== 'Admin') {
-    throw new ApiError(403, 'Only team owners or Admins can add members');
-  }
-
   // Find user by email
   const user = await User.findOne({ email });
   if (!user) {
@@ -58,10 +53,7 @@ const addMemberByEmail = async (teamId, email, requesterId, requesterRole) => {
  * @returns {Promise<Array>} List of teams
  */
 const getTeams = async (userId, role) => {
-  if (role === 'Admin') {
-    return Team.find().populate('members', 'name email role');
-  }
-  return Team.find({ members: userId }).populate('members', 'name email role');
+  return Team.find().populate('members', 'name email role');
 };
 
 // New helper: getTeamMembers returns populated members for a given teamId

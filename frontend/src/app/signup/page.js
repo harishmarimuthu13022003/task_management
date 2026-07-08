@@ -7,7 +7,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { signupSchema } from '../../schemas/auth';
 import { useAuth } from '../../hooks/useAuth';
-import { UserPlus, Loader2, AlertCircle, ChevronDown } from 'lucide-react';
+import { UserPlus, Loader2, AlertCircle } from 'lucide-react';
 
 export default function SignupPage() {
   const { signup, user, loading } = useAuth();
@@ -138,25 +138,7 @@ export default function SignupPage() {
               </div>
             </div>
 
-            <div>
-              <label htmlFor="role" className="block text-sm font-medium text-foreground">
-                Account Role
-              </label>
-              <div className="mt-1 relative">
-                <select
-                  id="role"
-                  className="block w-full appearance-none rounded-lg border border-border bg-background px-3 py-2 pr-10 text-foreground shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm"
-                  {...register('role')}
-                >
-                  <option value="TeamMember">Team Member (default)</option>
-                  <option value="ProjectManager">Project Manager</option>
-                  <option value="Admin">Admin / Owner</option>
-                </select>
-                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground/60">
-                  <ChevronDown className="h-4 w-4" />
-                </div>
-              </div>
-            </div>
+
 
             <div>
               <button

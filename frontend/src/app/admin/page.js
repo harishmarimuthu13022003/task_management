@@ -7,7 +7,7 @@ import { useToast } from '../../context/ToastContext';
 import Navbar from '../../components/layout/Navbar';
 import teamsService from '../../services/teams.service';
 import Link from 'next/link';
-import { Loader2, Edit, Trash2, Filter, SortAsc } from 'lucide-react';
+import { Loader2, Edit, Trash2, Filter, SortAsc, Plus, X } from 'lucide-react';
 
 export default function AdminDashboard() {
   const { user, loading: authLoading } = useAuth();
@@ -16,6 +16,37 @@ export default function AdminDashboard() {
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState(''); // simple name filter
   const [sortAsc, setSortAsc] = useState(true);
+
+  // Modal & form state for creating a team
+  const [isCreateTeamOpen, setIsCreateTeamOpen] = useState(false);
+  const [newTeamName, setNewTeamName] = useState('');
+  const [creatingTeam, setCreatingTeam] = useState(false);
+
+  const handleCreateTeam = async (e) => {
+    e.preventDefault();
+    if (!newTeamName.trim()) return;
+    setCreatingTeam(true);
+    try {
+      const res = await teamsService.createTeam(newTeamName);
+      if (res.success) {
+        showToast('Team created successfully!', 'success');
+        setNewTeamName('');
+        setIsCreateTeamOpen(false);
+        // refresh team list
+        const refreshed = await teamsService.getTeams();
+        if (refreshed.success) {
+          setTeams(refreshed.data.teams);
+        }
+      } else {
+        showToast(res.message || 'Failed to create team', 'error');
+      }
+    } catch (err) {
+      console.error(err);
+      showToast('Error creating team', 'error');
+    } finally {
+      setCreatingTeam(false);
+    }
+  };
 
   // derived stats
   const totalTeams = teams.length;
@@ -70,13 +101,22 @@ export default function AdminDashboard() {
       <Navbar />
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Header */}
-        <section className="mb-8">
-          <h1 className="mb-2 text-3xl font-extrabold tracking-tight text-foreground">
-            Welcome back, Admin
-          </h1>
-          <p className="text-muted-foreground">
-            Here is an overview of your current tasks and actions.
-          </p>
+        <section className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h1 className="mb-2 text-3xl font-extrabold tracking-tight text-foreground">
+              Welcome back, Admin
+            </h1>
+            <p className="text-muted-foreground">
+              Here is an overview of your current tasks and actions.
+            </p>
+          </div>
+          <button
+            onClick={() => setIsCreateTeamOpen(true)}
+            className="flex items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-primary/95 focus:outline-none self-start sm:self-auto"
+          >
+            <Plus className="h-4 w-4" />
+            Create Team
+          </button>
         </section>
 
         {/* Overview cards */}
@@ -135,7 +175,7 @@ export default function AdminDashboard() {
                     <Trash2 className="h-4 w-4 text-muted-foreground" />
                   </button>
                 </div>
-                <Link href={`/admin/team/${team._id}/tasks`}>
+                <Link href={`/admin/team/${team._id}`}>
                   <div className="p-4">
                     <h2 className="mb-2 text-lg font-semibold text-foreground">{team.name}</h2>
                     <p className="text-sm text-muted-foreground line-clamp-2">{team.description || 'No description provided.'}</p>
@@ -149,6 +189,69 @@ export default function AdminDashboard() {
           </div>
         )}
       </main>
+
+      {/* Create Team Modal */}
+      {isCreateTeamOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div
+            className="fixed inset-0 bg-background/80 backdrop-blur-sm transition-opacity"
+            onClick={() => setIsCreateTeamOpen(false)}
+          />
+          <div className="relative w-full max-w-md transform rounded-2xl border border-border bg-card p-6 shadow-xl transition-all max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-border/60 pb-4 mb-4">
+              <h3 className="text-lg font-bold text-foreground">Create New Team</h3>
+              <button
+                onClick={() => setIsCreateTeamOpen(false)}
+                className="rounded-lg p-1.5 text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            
+            <form onSubmit={handleCreateTeam} className="space-y-4">
+              <div>
+                <label htmlFor="teamName" className="block text-sm font-semibold text-foreground">
+                  Team Name <span className="text-destructive">*</span>
+                </label>
+                <input
+                  id="teamName"
+                  type="text"
+                  required
+                  placeholder="e.g. Design, Development, Marketing"
+                  value={newTeamName}
+                  onChange={(e) => setNewTeamName(e.target.value)}
+                  className="mt-1.5 block w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm"
+                />
+              </div>
+              
+              <div className="flex justify-end gap-3 pt-4 border-t border-border/60 mt-6">
+                <button
+                  type="button"
+                  onClick={() => setIsCreateTeamOpen(false)}
+                  disabled={creatingTeam}
+                  className="rounded-lg bg-secondary px-4 py-2 text-sm font-semibold text-foreground hover:bg-secondary/80 focus:outline-none disabled:opacity-50"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={creatingTeam}
+                  className="flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-primary/95 focus:outline-none disabled:opacity-50"
+                >
+                  {creatingTeam ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      Creating...
+                    </>
+                  ) : (
+                    'Create Team'
+                  )}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
