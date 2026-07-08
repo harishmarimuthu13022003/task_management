@@ -8,7 +8,7 @@ import aiService from '../../services/ai.service';
 import teamsService from '../../services/teams.service';
 import { useToast } from '../../context/ToastContext';
 import { useAuth } from '../../hooks/useAuth';
-import { X, Sparkles, Loader2, Save } from 'lucide-react';
+import { X, Sparkles, Loader2, Save, ChevronDown } from 'lucide-react';
 
 export default function TaskFormModal({ isOpen, onClose, onSubmit, task = null, isSubmitting = false }) {
   const { showToast } = useToast();
@@ -210,34 +210,42 @@ export default function TaskFormModal({ isOpen, onClose, onSubmit, task = null, 
               <label htmlFor="priority" className="block text-sm font-semibold text-foreground">
                 Priority
               </label>
-              <select
-                id="priority"
-                disabled={cannotEditDetails}
-                className={`mt-1.5 block w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm ${cannotEditDetails ? 'opacity-70 cursor-not-allowed bg-secondary/30' : ''
-                  }`}
-                {...register('priority')}
-              >
-                <option value="Low">Low</option>
-                <option value="Medium">Medium</option>
-                <option value="High">High</option>
-              </select>
+              <div className="relative mt-1.5">
+                <select
+                  id="priority"
+                  disabled={cannotEditDetails}
+                  className={`block w-full appearance-none rounded-lg border border-border bg-background px-3 py-2 pr-10 text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm ${cannotEditDetails ? 'opacity-70 cursor-not-allowed bg-secondary/30' : ''}`}
+                  {...register('priority')}
+                >
+                  <option value="Low">Low</option>
+                  <option value="Medium">Medium</option>
+                  <option value="High">High</option>
+                </select>
+                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground/60">
+                  <ChevronDown className="h-4 w-4" />
+                </div>
+              </div>
             </div>
 
             <div>
               <label htmlFor="status" className="block text-sm font-semibold text-foreground">
                 Status
               </label>
-              <select
-                id="status"
-                disabled={cannotEditStatus}
-                className={`mt-1.5 block w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm ${cannotEditStatus ? 'opacity-70 cursor-not-allowed bg-secondary/30' : ''
-                  }`}
-                {...register('status')}
-              >
-                <option value="To Do">To Do</option>
-                <option value="In Progress">In Progress</option>
-                <option value="Done">Done</option>
-              </select>
+              <div className="relative mt-1.5">
+                <select
+                  id="status"
+                  disabled={cannotEditStatus}
+                  className={`block w-full appearance-none rounded-lg border border-border bg-background px-3 py-2 pr-10 text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm ${cannotEditStatus ? 'opacity-70 cursor-not-allowed bg-secondary/30' : ''}`}
+                  {...register('status')}
+                >
+                  <option value="To Do">To Do</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Done">Done</option>
+                </select>
+                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground/60">
+                  <ChevronDown className="h-4 w-4" />
+                </div>
+              </div>
             </div>
           </div>
           

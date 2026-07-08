@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { formatDate, isOverdue } from '../../utils/date';
-import { Calendar, Edit, Trash2, AlertCircle } from 'lucide-react';
+import { Calendar, Edit, Trash2, AlertCircle, ChevronDown } from 'lucide-react';
 
 export default function TaskCard({ task, onEdit, onDelete, onStatusChange }) {
   const isTaskOverdue = isOverdue(task.dueDate) && task.status !== 'Done';
@@ -77,15 +77,20 @@ export default function TaskCard({ task, onEdit, onDelete, onStatusChange }) {
         {/* Status Dropdown */}
         <div className="flex items-center justify-between gap-3 bg-secondary/40 p-2 rounded-xl border border-border/50">
           <span className="text-xs font-semibold text-muted-foreground pl-1">Status:</span>
-          <select
-            value={task.status}
-            onChange={handleStatusSelect}
-            className={`rounded-lg px-2.5 py-1 text-xs font-semibold border-none cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary ${statusColors[task.status] || 'bg-muted text-muted-foreground'}`}
-          >
-            <option value="To Do" className="bg-card text-foreground font-semibold">To Do</option>
-            <option value="In Progress" className="bg-card text-foreground font-semibold">In Progress</option>
-            <option value="Done" className="bg-card text-foreground font-semibold">Done</option>
-          </select>
+          <div className="relative">
+            <select
+              value={task.status}
+              onChange={handleStatusSelect}
+              className={`appearance-none rounded-lg pl-2.5 pr-7 py-1.5 text-xs font-semibold border-none cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary ${statusColors[task.status] || 'bg-muted text-muted-foreground'}`}
+            >
+              <option value="To Do" className="bg-card text-foreground font-semibold">To Do</option>
+              <option value="In Progress" className="bg-card text-foreground font-semibold">In Progress</option>
+              <option value="Done" className="bg-card text-foreground font-semibold">Done</option>
+            </select>
+            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2 text-muted-foreground/60">
+              <ChevronDown className="h-3.5 w-3.5" />
+            </div>
+          </div>
         </div>
       </div>
     </div>
