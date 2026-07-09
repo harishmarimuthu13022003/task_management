@@ -2,10 +2,10 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { useAuth } from '../../hooks/useAuth';
-import { useToast } from '../../context/ToastContext';
-import Navbar from '../../components/layout/Navbar';
-import teamsService from '../../services/teams.service';
+import { useAuth } from '../../../hooks/useAuth';
+import { useToast } from '../../../context/ToastContext';
+import Navbar from '../../../components/layout/Navbar';
+import teamsService from '../../../services/teams.service';
 import Link from 'next/link';
 import { Loader2, Edit, Trash2, Filter, SortAsc, Plus, X } from 'lucide-react';
 
