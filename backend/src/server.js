@@ -33,7 +33,15 @@ app.use(express.json());
 // Parse urlencoded request body
 app.use(express.urlencoded({ extended: true }));
 
-// Basic Health Check Route
+// Basic Welcome & Health Check Routes
+app.get('/', (req, res) => {
+  res.status(200).json(successResponse('Welcome to the ZenTask API. Use /api for routes.', {
+    status: 'online',
+    version: '1.0.0',
+    timestamp: new Date()
+  }));
+});
+
 app.get('/api/health', (req, res) => {
   res.status(200).json(successResponse('API is healthy and running', {
     timestamp: new Date(),
