@@ -58,7 +58,7 @@ Do not include any other text, markdown formatting or backticks outside the JSON
             },
             {
               role: 'user',
-              content: `Title: "${title}"\nDescription: "${description}"`
+              content: `Title: "${title}"\nDescription: "${description ? description.slice(0, 1000) : ''}"`
             }
           ],
           response_format: { type: 'json_object' },
@@ -83,8 +83,12 @@ Do not include any other text, markdown formatting or backticks outside the JSON
       const result = await response.json();
       const contentText = result.choices[0].message.content;
       const parsedData = JSON.parse(contentText);
+      let suggestedDescription = parsedData.description || description || 'No description generated.';
+      if (suggestedDescription.length > 1000) {
+        suggestedDescription = suggestedDescription.slice(0, 997) + '...';
+      }
       return {
-        description: parsedData.description || description || 'No description generated.',
+        description: suggestedDescription,
         priority: ['Low', 'Medium', 'High'].includes(parsedData.priority) ? parsedData.priority : 'Medium'
       };
     } catch (error) {
@@ -125,7 +129,12 @@ function generateMockSuggestion(title, description) {
   }
 
   if (description) {
-    detailedDescription += `\n\nOriginal notes: ${description}`;
+    const slicedDesc = description.slice(0, 500);
+    detailedDescription += `\n\nOriginal notes: ${slicedDesc}`;
+  }
+
+  if (detailedDescription.length > 1000) {
+    detailedDescription = detailedDescription.slice(0, 997) + '...';
   }
 
   return {

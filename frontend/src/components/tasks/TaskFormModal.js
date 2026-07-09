@@ -122,9 +122,13 @@ export default function TaskFormModal({ isOpen, onClose, onSubmit, task = null, 
 
     setAiSuggesting(true);
     showToast('AI is brainstorming suggestions...', 'info');
+    
+    // Clear old description immediately
+    setValue('description', '', { shouldDirty: true, shouldValidate: true });
 
     try {
-      const data = await aiService.suggest(titleValue, descriptionValue);
+      // Pass empty string as context to overwrite and generate a fresh suggestion every time
+      const data = await aiService.suggest(titleValue, '');
       if (data.success && data.data) {
         const { description, priority } = data.data;
 
