@@ -1,15 +1,34 @@
 import axios from 'axios';
 
+const getBaseURL = () => {
+  if (typeof window !== 'undefined') {
+    const savedAPIUrl = localStorage.getItem('api_base_url');
+    if (savedAPIUrl) {
+      return savedAPIUrl;
+    }
+    
+    // Automatically use live URL if not running on localhost
+    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    if (!isLocal) {
+      return process.env.NEXT_PUBLIC_API_URL_LIVE || 'https://task-management-amwe.onrender.com/api';
+    }
+  }
+  
+  // Default to local URL for development
+  return process.env.NEXT_PUBLIC_API_URL_LOCAL || 'http://localhost:5000/api';
+};
+
 const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api',
+  baseURL: getBaseURL(),
   headers: {
     'Content-Type': 'application/json',
   },
 });
 
-// Request interceptor to attach JWT Token
+// Request interceptor to attach JWT Token and dynamic baseURL
 api.interceptors.request.use(
   (config) => {
+    config.baseURL = getBaseURL();
     const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
