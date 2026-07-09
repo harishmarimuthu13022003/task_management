@@ -33,7 +33,10 @@ const createTask = async (taskBody, user) => {
  * @returns {Promise<Array>} tasks
  */
 const queryTasks = async (user, filter = {}) => {
-  let query = {};
+  // Restrict queries to the current logged-in user
+  let query = {
+    userId: user._id
+  };
 
   // Apply filters
   if (filter.status) {
@@ -42,25 +45,28 @@ const queryTasks = async (user, filter = {}) => {
   if (filter.priority) {
     query.priority = filter.priority;
   }
-  if (filter.teamId) {
-    query.teamId = filter.teamId;
-  }
 
   // Return sorted tasks: updated recently first
   return Task.find(query)
     .populate('assignedTo', 'name email role')
-    .populate('teamId', 'name')
     .sort({ updatedAt: -1 });
 };
 
 /**
- * Get a specific task by ID (enforcing team boundaries)
+ * Get a specific task by ID
  * @param {string} taskId - Task ID
  * @param {object} user - Requester user object
  * @returns {Promise<object>} task
  */
 const getTaskById = async (taskId, user) => {
-  const task = await Task.findById(taskId);
+  const query = { _id: taskId };
+  
+  // Only Admins can view any task; others are restricted to their own tasks
+  if (user.role !== 'Admin') {
+    query.userId = user._id;
+  }
+
+  const task = await Task.findOne(query);
   if (!task) {
     throw new ApiError(404, 'Task not found');
   }
